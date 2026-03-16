@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Quiz</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, #eef2ff, #f8fafc);
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 480px;
+        background-color: #ffffff;
+        padding: 32px;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      h2 {
+        margin-bottom: 24px;
+        text-align: center;
+        color: #1f2937;
+      }
+
+      .form-group {
+        margin-bottom: 18px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #374151;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+        font-size: 14px;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: #6366f1;
+        box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+      }
+
+      .actions {
+        margin-top: 24px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      button {
+        flex: 1;
+        padding: 10px 16px;
+        border-radius: 8px;
+        border: none;
+        font-size: 14px;
+        cursor: pointer;
+        transition:
+          background-color 0.2s,
+          transform 0.1s;
+      }
+
+      .submit-btn {
+        background-color: #4f46e5;
+        color: #ffffff;
+      }
+
+      .submit-btn:hover {
+        background-color: #4338ca;
+      }
+
+      .back-btn {
+        background-color: #e5e7eb;
+        color: #374151;
+      }
+
+      .back-btn:hover {
+        background-color: #d1d5db;
+      }
+
+      button:active {
+        transform: scale(0.98);
+      }
+
+      #message {
+        margin-top: 16px;
+        text-align: center;
+        font-size: 14px;
+      }
+
+      .error {
+        color: #dc2626;
+      }
+
+      .success {
+        color: #16a34a;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>Edit Quiz</h2>
+
+      <form id="formData">
+        <div class="form-group">
+          <label for="title">Quiz Title</label>
+          <input id="title" type="text" value="<%= quiz.title %>" required />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <input
+            id="description"
+            type="text"
+            value="<%= quiz.description %>"
+            required
+          />
+        </div>
+
+        <div class="actions">
+          <button type="button" class="back-btn" onclick="history.back()">
+            Cancel
+          </button>
+          <button type="submit" class="submit-btn">Save</button>
+        </div>
+
+        <div id="message"></div>
+      </form>
+    </div>
+
+    <script>
+      const form = document.getElementById("formData");
+      const message = document.getElementById("message");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const title = document.getElementById("title").value.trim();
+        const description = document.getElementById("description").value.trim();
+
+        if (!title || !description) {
+          message.innerHTML =
+            '<p class="error">Title and Description are required</p>';
+          return;
+        }
+
+        try {
+          const res = await fetch("/api/quizzes/<%= quiz._id %>", {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ title, description }),
+          });
+
+          const data = await res.json();
+
+          if (!res.ok) {
+            message.innerHTML = `<p class="error">${data.message}</p>`;
+            return;
+          }
+
+          message.innerHTML =
+            '<p class="success">Updated successfully! Redirecting...</p>';
+
+          setTimeout(() => {
+            window.location.href = "/";
+          }, 800);
+        } catch (error) {
+          message.innerHTML = '<p class="error">Something went wrong</p>';
+        }
+      });
+    </script>
+  </body>
+</html>

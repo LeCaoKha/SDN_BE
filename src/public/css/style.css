@@ -1,0 +1,84 @@
+:root {
+  --primary-blue: #007bff;
+  --text-dark: #333;
+  --text-light: #64748b;
+  --bg-body: #f4f7f6; /* Light gray background from your screenshot */
+  --white: #ffffff;
+  --border-color: #e2e8f0;
+  --transition: all 0.3s ease;
+}
+
+body {
+  background-color: var(--bg-body);
+  margin: 0;
+  font-family:
+    "Inter",
+    -apple-system,
+    sans-serif;
+}
+
+/* Layout Container */
+.container {
+  width: 95%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Header Component */
+.app-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border-color);
+  height: 70px;
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--primary-blue);
+}
+
+.main-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-light);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--primary-blue);
+}
+
+/* Footer Component */
+.app-footer {
+  margin-top: 60px;
+  padding: 40px 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+}
